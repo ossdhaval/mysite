@@ -1,6 +1,14 @@
-# MKDocs notes
+# Zensical and MKDocs notes
 
-Used [material for Mkdocs](https://squidfunk.github.io/mkdocs-material/) for documentation. It is a robust theme on top of mkdocs. When you install `material for Mkdocs` it also install Mkdocs. 
+The site migrated to [Zensical](https://zensical.org/). Zensical reads the
+existing `mkdocs.yml`, so MkDocs projects can migrate without immediately
+replacing their configuration or content layout. Zensical builds with:
+
+```powershell
+python -m pip install zensical
+zensical serve
+zensical build --clean
+```
 
 ## install on Ubuntu
 
