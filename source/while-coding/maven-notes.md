@@ -190,9 +190,9 @@ To define a property use the following option on the command line:
 `-h`, --help: Display help information
 
 `mvn -h`
-	
+
 `-f` to run mvn from a different directory than where the pom file is located
-	
+
 `-o`  don't download dependencies everytime and just use the local repo(.m2). Very useful when running tests repeatedly during dev.
 
 `--log-file <file-name>` to write console log to a log file `$ mvn --log-file ./mvn.log clean compile`
@@ -202,20 +202,20 @@ To define a property use the following option on the command line:
 ```
 mvn -f jans-auth-server/pom.xml compile
 ```
-	
+
 #### Multimodule projects:
-	
+
 ##### failures
-	
+
 The following options control how Maven reacts to a build failure in the middle of a multi-module project build:
-	
+
 `-fae`, `--fail-at-end` : 
 Only fail the build afterwards; allow all non-impacted builds to continue
 
 `-ff`, `--fail-fast` : Stop at first failure in reactorized builds
-	
+
 `-fn`, `--fail-never` : NEVER fail the build, regardless of project result
-	
+
 The -fn and -fae options are useful options for multi-module builds that are running within a continuous integration tool like Hudson. The -ff option is very useful for developers running interactive builds who want to have rapid feedback during the development cycle.
 
 if you want to skip certain modules from getting build, then use `-pl` option.
@@ -264,10 +264,12 @@ so you'll see all the important info in this.
 difference between `mvn install -DskipTests` and `mvn install -Dmaven.test.skip=true`
 
 First one will compile and create tests jar files but will not run the tests while the second one will not even compile the test classes and will not run it. [Ref](https://stackoverflow.com/a/30275449/2331225)
-	
+
 ### command to run one particular test:
-	
-`mvn -Dcfg=test.dd.jans.io -Dtest=AccessTokenAsJwtHttpTest#accessTokenAsJwt -DfailIfNoTests=false -Dcvss-score=9 -Dfindbugs.skip=true -Ddependency.check=false clean test
+
+```bash
+mvn -Dcfg=test.dd.jans.io -Dtest=AccessTokenAsJwtHttpTest#accessTokenAsJwt -DfailIfNoTests=false -Dcvss-score=9 -Dfindbugs.skip=true -Ddependency.check=false clean test
+```
 
 Starting with the Maven 2.1 release, there are new Maven command line options which allow you to manipulate the way that Maven will build multimodule projects. These new options are:
 
@@ -287,14 +289,14 @@ In pom.xml, you may see plugin definitions at two places.
 ```
 <build>
     <pluginManagement>
-	    <plugins>
+        <plugins>
 ```
 
 2. Under 
 
 ```
 <build>
-	<plugins>
+    <plugins>
 ```
 
 it is important to understand the difference when `<plugins>` appear under `<pluginManagement>`, and when
@@ -315,18 +317,18 @@ you have to do it in `<plugins>` outside of `<pluginManagement>`
 
 It is a classic mistake to put plugin information in `<pluginManagement>` and expect it to start working.
 I made this mistake when integrating JaCoCo in a multimodule project.
-		
+
 #### Maven profiles:
-        
+
 reference : https://maven.apache.org/guides/introduction/introduction-to-profiles.html
-        
+
 - Profiles override or add configuration in effective POM at build time
 - You can activate profiles automatically by setting certain env variable or by presence of certain file or many other ways.
 - From commandline you can use option `-p` like below:
 ```mvn groupId:artifactId:goal -P profile-1,profile-2```
 
-        
-        
+
+
 Profiles specified in the POM can modify the following POM elements:
 
 ```
@@ -341,7 +343,7 @@ Profiles specified in the POM can modify the following POM elements:
 <dependencyManagement>
 <distributionManagement>
 ```
-    
+
 a subset of the `<build>` element, which consists of:
 
 ```
@@ -361,25 +363,25 @@ a subset of the `<build>` element, which consists of:
   1) Using `-U` option ( eg. `mvn -U clean install' ). This will force all the snapshot dependencies to be reloaded from respective maven repos.
   2) Using `dependency:purge-local-repository` option (eg. `mvn dependency:purge-local-repository compile install` ). This is similar to deleting .m2 and reloading everything including release dependencies
 more details [here](https://maven.apache.org/plugins/maven-dependency-plugin/index.html)
-	
-		
+
+
 ### Troubleshooting:
 
 #### deactivating certain modules using profiles:
 Ideally, as per above, if you put `<modules>` tag in a profile and mention list of `<module>` under it, then this should override the modules listed under `<project>` in same pom. But this doesn't happen. Why I don't know. I faced it and also see [here](https://stackoverflow.com/questions/13381179/using-profiles-to-control-which-maven-modules-are-built). `Actual maven behaviour seems to be that that one profile can override modules on if they are defined in another profile.` So the solution is that you remove modules from POM's `<project>` and create a profile that loads by default that lists superset of modules, then you also should have another profile that lists subset of modules that you want to run. Now, when you run `mvn` by mentioning name of profile with subset, the default profile will not load. Hence only subset mentioned in your profile will be taken into account.
-  
+
 Another maven behaviour which is documented but not very much known is that default profile mentioned in POM xml using `<activeByDefault>true</activeByDefault>` will only be activated if there are no other profiles getting activated at the time of build. So, it is either the default profile or other profiles that get active. Most multimodule projects run with multiple profiles active at a time, hence default profiles are not very useful in multimodule projects. And due to this behaviour, the above solution of deactivating cetain modules using profiles also not usable. Plus, it seems this is [not recommended too](https://blog.soebes.de/blog/2013/11/09/why-is-it-bad-to-activate-slash-deactive-modules-by-profiles-in-maven/)
-  
+
 Finally, I have to deactivate modules using reactor commandline argument `-pl` like below:
-  
+
 `mvn clean -fae -X -pl \!module1,\!module2 jacoco:prepare-agent test install jacoco:report`
-  
+
 #### Error: `Could not resolve dependencies for project` due to `Blocked mirror for repositories`: 
 
-	I got this when I was trying to run maven build using github actions.
+    I got this when I was trying to run maven build using github actions.
 
 ## Releasing artifacts on maven central:
-	
+
 Reference: 
 - https://itnext.io/publishing-artifact-to-maven-central-b160634e5268
 - for dealing with gpg keys: https://central.sonatype.org/publish/requirements/gpg/
@@ -388,12 +390,12 @@ Reference:
 - related GitHub [issue](https://github.com/JanssenProject/jans/issues/316) for janssen
 
 Notes:
-  
+
   - follow steps in [this](https://itnext.io/publishing-artifact-to-maven-central-b160634e5268) link
   - Few important notes
     - Steps to prove your domain will be new
     - in real life scenario, you'll have to change entries in settings.xml of jenkins. Or may be find out other way of providing same information. Like giving details to a maven plugin in pom.xml of the project which reads particular details from environment variables.
-	
+
 ### High level summary of steps:
 - pom.xml: change group id to `io.github.ossdhaval`
 - Sonatype jira:
@@ -430,13 +432,13 @@ Notes:
 
 - pom.xml
   make these changes:
-	```
-	--- a/pom.xml
+    ```
+    --- a/pom.xml
 +++ b/pom.xml
 @@ -4,7 +4,7 @@
    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
    <modelVersion>4.0.0</modelVersion>
- 
+
 -  <groupId>com.gsg.kernel</groupId>
 +  <groupId>io.github.ossdhaval</groupId>
    <artifactId>gsg-shared-kernel</artifactId>
@@ -456,7 +458,7 @@ Notes:
      </repository>
    </distributionManagement>
 
-	 
+
 @@ -110,4 +110,70 @@
        </plugins>
      </pluginManagement>
@@ -484,7 +486,7 @@ Notes:
 +            <groupId>org.apache.maven.plugins</groupId>
 +            <artifactId>maven-source-plugin</artifactId>
 +            <version>3.0.1</version>
-	+            <executions>
+    +            <executions>
 +              <execution>
 +                <id>attach-sources</id>
 +                <goals>
@@ -533,27 +535,27 @@ Notes:
 
 
 ## how to list only the direct dependencies and exclude transitive dependencies 
-	
-	```
-	mvn dependency:list -DexcludeTransitive=true
-	```
-	
-	For more such options [here](https://maven.apache.org/plugins/maven-dependency-plugin/list-mojo.html#dependency-list)
-	
-	similarly, list dependencies excluding the compile scope
-	
-	```
-	mvn dependency:list -DexcludeTransitive=true -o -DexcludeScope=compile
-	```
 
-	finding all the test dependencies of a multimodule maven project
-	
-	```
-	 find . -name pom.xml -exec mvn -f {} dependency:list -DexcludeTransitive=true -o -DexcludeScope=compile \; >> ~/temp/test-deps.txt
-	```
+```bash
+mvn dependency:list -DexcludeTransitive=true
+```
+
+For more such options [here](https://maven.apache.org/plugins/maven-dependency-plugin/list-mojo.html#dependency-list)
+
+similarly, list dependencies excluding the compile scope
+
+```bash
+mvn dependency:list -DexcludeTransitive=true -o -DexcludeScope=compile
+```
+
+finding all the test dependencies of a multimodule maven project
+
+```bash
+find . -name pom.xml -exec mvn -f {} dependency:list -DexcludeTransitive=true -o -DexcludeScope=compile \; >> ~/temp/test-deps.txt
+```
 
 ### list all the submodules of a pom
-	
+
 ```
 mvn help:evaluate -Dexpression=project.modules -q -DforceStdout | tail -n +2 | head -n -1 | sed 's/\s*<.*>\(.*\)<.*>/\1/'
 ```

@@ -92,12 +92,12 @@ and in deployment, templates are part of war file that is exploded under paths l
 Templates have the basic logo etc.
 
 Command to find out which template is used in which xhtml. Run the command at the root of your source code:
-```
-dhaval@thinkpad:~/IdeaProjects/Janssen/jans$ grep -r -i --include *.xhtml "template=" .
+```bash
+grep -r -i --include *.xhtml "template=" .
 ```
 
-Command to find out which xhtml pages are not using templates. It seems that these pages are used just for redirect and to call actions. Won't be visible to the end user. Like `logout.xhtml`
-```
+Command to find out which xhtml pages are not using templates. It seems that these pages are used just for redirect and to call actions. Won't be visible to the end user. Like `logout.xhtml`:
+```bash
 egrep -r -Li --include *.xhtml "template=" .
 ```
 

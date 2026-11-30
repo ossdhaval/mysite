@@ -16,11 +16,15 @@ https://app.pluralsight.com/library/courses/deploy-applications-red-hat-openshif
 
 
 
-Installing docker on linux (Ubuntu 20 )
+### Installing Docker on Linux (Ubuntu 20)
 
-```
+```bash
 sudo wget -qO- https://get.docker.com | sh
-add your user to docker group:
+```
+
+Add your user to docker group:
+
+```bash
 sudo usermod -aG docker dhaval
 ```
 

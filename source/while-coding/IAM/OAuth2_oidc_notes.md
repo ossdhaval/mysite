@@ -393,7 +393,7 @@ Usually, type of grant is the also the flow that you are using. But there can be
 
 - Response should be similar to
 
-  ```
+  ```json
   {
   "device_code": "Ag_EE...ko1p",
   "user_code": "QTZL-MCBW",
@@ -406,7 +406,7 @@ Usually, type of grant is the also the flow that you are using. But there can be
 
 - Polling request from the device to token endpoint to get the token  
 
-  ```json
+  ```bash
   curl --request POST \
   --url 'https://{yourDomain}/oauth/token' \
   --header 'content-type: application/x-www-form-urlencoded' \
@@ -417,7 +417,7 @@ Usually, type of grant is the also the flow that you are using. But there can be
 
 - response should be similar to 
 
-  ```
+  ```json
   {
   "error": "authorization_pending",
   "error_description": "..."

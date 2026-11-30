@@ -831,11 +831,11 @@ You're scoping your MVP. "Login" and "core task flow" go in Must-have. A “dark
 
 
 
-| Pros	| Cons |
+| Pros | Cons |
 |---|---|
-|Easy to understand and apply: No complex math or scoring is needed. |	Subjective by nature: Without clear criteria, what’s a “Must” for one person might be a “Should” for another. |
-| Drives quick alignment: Great for team discussions when time is limited.	| Not data-driven: May oversimplify trade-offs in more mature or complex products. |
-| Works with low data environments: Useful even when you’re early in the product lifecycle or lacking metrics. |	Doesn’t account for effort: Doesn’t factor in cost, time, or difficulty unless you layer that in separately, such as a Level of Effort (LOE) measurement. |
+|Easy to understand and apply: No complex math or scoring is needed. | Subjective by nature: Without clear criteria, what’s a “Must” for one person might be a “Should” for another. |
+| Drives quick alignment: Great for team discussions when time is limited. | Not data-driven: May oversimplify trade-offs in more mature or complex products. |
+| Works with low data environments: Useful even when you’re early in the product lifecycle or lacking metrics. | Doesn’t account for effort: Doesn’t factor in cost, time, or difficulty unless you layer that in separately, such as a Level of Effort (LOE) measurement. |
 | Encourages constraint-based thinking: Forces teams to distinguish between “essential” and “nice-to-have.” ||
 
 #### RICE
@@ -899,11 +899,11 @@ As a comparative, the RICE score of the new feature initiative might be lower du
 RICE Pros and Cons
 After walking through how RICE helps quantify trade-offs, let’s explore where it shines and where it may require more nuance or setup to be effective.
 
-|Pros	| Cons|
-|Brings structure to prioritization: Helps remove bias and emotional decision-making.	| Requires at least some data: Harder to apply when you have little user or usage info. |
-|Useful for long lists of ideas: Makes it easier to compare multiple initiatives at once. |	Estimates can feel subjective: Scores are only as reliable as the assumptions behind them.|
-|Makes trade-offs visible: Helps teams think critically about effort vs. impact.	| Can give a false sense of precision: A higher score doesn’t always mean a better decision. |
-|Supports stakeholder communication: Provides a transparent rationale behind choices.	| More time-consuming than lightweight frameworks: Not ideal for rapid decision-making.|
+|Pros | Cons|
+|Brings structure to prioritization: Helps remove bias and emotional decision-making. | Requires at least some data: Harder to apply when you have little user or usage info. |
+|Useful for long lists of ideas: Makes it easier to compare multiple initiatives at once. | Estimates can feel subjective: Scores are only as reliable as the assumptions behind them.|
+|Makes trade-offs visible: Helps teams think critically about effort vs. impact. | Can give a false sense of precision: A higher score doesn’t always mean a better decision. |
+|Supports stakeholder communication: Provides a transparent rationale behind choices. | More time-consuming than lightweight frameworks: Not ideal for rapid decision-making.|
 
 
 #### Weighted scoring
@@ -975,10 +975,10 @@ This initiative is high—value, low-risk, and manageable in scope. The final sc
 
 
 
-|Pros	| Cons|
-|Custom-fit to your context: You define the criteria and weights based on what matters most to your team and product.	| Takes time to set up: Requires upfront effort to define scoring rules and agree on weights.|
-|Great for stakeholder alignment: Makes trade-offs visible and brings structure to cross-functional prioritization conversations.	| Still subjective: Even with a system, people may score things differently—and that’s okay.|
-|Backs up your strategy: Helps you clearly communicate why you're prioritizing one initiative over another.	| Looks more precise than it is: The math can feel official, but the inputs are still based on human judgment.|
+|Pros | Cons|
+|Custom-fit to your context: You define the criteria and weights based on what matters most to your team and product. | Takes time to set up: Requires upfront effort to define scoring rules and agree on weights.|
+|Great for stakeholder alignment: Makes trade-offs visible and brings structure to cross-functional prioritization conversations. | Still subjective: Even with a system, people may score things differently—and that’s okay.|
+|Backs up your strategy: Helps you clearly communicate why you're prioritizing one initiative over another. | Looks more precise than it is: The math can feel official, but the inputs are still based on human judgment.|
 
 [Template](https://docs.google.com/spreadsheets/d/1NQAGD1C3olikI1Ba7pl8hjTJoVn1OHlWfDVQtAhes-Y/template/preview)
 

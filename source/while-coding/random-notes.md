@@ -16,7 +16,7 @@ Install VMWare
 
 Run this
 
-```
+```bash
 cd /usr/lib/vmware/modules/source
 sudo git clone https://github.com/mkubecek/vmware-host-modules
 cd vmware-host-modules
@@ -28,7 +28,7 @@ sudo mv vmnet.tar /usr/lib/vmware/modules/source/
 sudo mv vmmon.tar /usr/lib/vmware/modules/source/
 ```
 
-```
+```bash
 sudo vmware-modconfig --console --install-all
 ```
 
@@ -36,7 +36,7 @@ You'll see that there are issues with monitor and net, thas ok.
 
 Generate a key
 
-```
+```bash
 sudo openssl req -new -x509 -newkey rsa:2048 -keyout VMWARE15.priv -outform DER -out VMWARE15.der -nodes -days 36500 -subj "/CN=VMWARE/"
 ```
 
@@ -44,7 +44,7 @@ You'll see info that it did it ok.
 
 Use this key we just generated to sign the two kernel modules.
 
-```
+```bash
 sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./VMWARE15.priv ./VMWARE15.der $(modinfo -n vmmon)
 sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./VMWARE15.priv ./VMWARE15.der $(modinfo -n vmnet)
 ```
@@ -53,14 +53,14 @@ This does not give any feedback
 
 Check that signatures are applied correctly.
 
-```
+```bash
 tail $(modinfo -n vmmon) | grep "Module signature appended"
 ```
 You should get Binary file (standard input) matches
 
 Now we make this key trusted by importing it to machine owner key (MOK) management system with the command below. Here you can read more about MOK’s job in Linux.
 
-```
+```bash
 sudo mokutil --import VMWARE15.der
 ```
 This will ask you for a password, enter some new password a bit long like 1515vmware. Reenter same password.
@@ -69,7 +69,7 @@ Reboot, When reboot you should be presented with a menu with blue screen backgro
 
 To test the driver / module installed correctly enter the command
 
-```
+```bash
 mokutil --test-key VMWARE15.der
 ```
 You should get VMWARE15.der is already enrolled and that means VMWare should be working.

@@ -6,14 +6,16 @@ Configuration file details: https://httpd.apache.org/docs/2.4/sections.html
 
 
 ### Install Apache
-Run following commands to install Apache server.
-```
+Run following commands to install Apache server:
+
+```bash
 sudo apt-get update
 sudo apt-get install apache2
 ```
 
-Run following command to see the Apache services are active
-```
+Run following command to see the Apache services are active:
+
+```bash
 sudo systemctl status apache2.service
 ```
 

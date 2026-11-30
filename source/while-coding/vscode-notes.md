@@ -7,19 +7,19 @@
 
 ## Shortcuts
 
-- ctrl+p: find files. It also shows most recently edited files.
-- ctrl+shit+p: command palette
-- ctrl+j: hide/unhide panel
-- ctrl+`: open terminal panel
-- crtl+shift+e: open editor view
-- crtl+shift+f: open find view
-- crtl+shift+g g: open git view
-- ctrl+w: close current open editor file
-- ctrl+k ctrl+w: close all open editor files
-- ctrl+pgup or ctrl+pgdonw: to move between terminals
-- ctrl+b : toggle side bar views (explorer, find, git etc)
-- ctrl+k+p : open list of currently open editors
-- ctrl+tab : cycle through currently open files
+- `Ctrl + P`: find files. It also shows most recently edited files.
+- `Ctrl + Shift + P`: command palette
+- `Ctrl + J`: hide/unhide panel
+- ``Ctrl + ` ``: open terminal panel
+- `Ctrl + Shift + E`: open editor view
+- `Ctrl + Shift + F`: open find view
+- `Ctrl + Shift + G G`: open git view
+- `Ctrl + W`: close current open editor file
+- `Ctrl + K Ctrl + W`: close all open editor files
+- `Ctrl + PgUp` or `Ctrl + PgDown`: to move between terminals
+- `Ctrl + B`: toggle side bar views (explorer, find, git etc)
+- `Ctrl + K + P`: open list of currently open editors
+- `Ctrl + Tab`: cycle through currently open files
 
 ## cloning a new project from Github
 

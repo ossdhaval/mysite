@@ -15,7 +15,7 @@ Note: but this doesn't seem to check relative links in github md files plus it g
 
 ### how to add image to github read me and center align:
 
-```
+```html
 <p align="center">
  <img src="../../assets/user/using-jans-cli/images/image-using-jans-cli-comp-04222022.png">
 </p>
@@ -23,7 +23,7 @@ Note: but this doesn't seem to check relative links in github md files plus it g
 
 adding gif with size options:
 
-```
+```html
 <p align="center">
   <img src="../../assets/user/using-jans-cli/images/gif-jans-cli-interactive-mode-04232022.gif" width="40" height="40" />
 </p>

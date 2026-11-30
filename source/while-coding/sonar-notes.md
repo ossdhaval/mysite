@@ -2,9 +2,9 @@
 
 ## sonarcloud terms:
 - Issues: have 3 types
-	- vulnerabilities: A point in your code that's open to attack. `SECURITY`
-	- Bugs: A coding error that will break your code and needs to be fixed immediately. Impacts `RELIABILITY`.
-	- code smells: A maintainability issue that makes your code confusing and difficult to maintain `MAINTAINABILITY`
+  - vulnerabilities: A point in your code that's open to attack. `SECURITY`
+  - Bugs: A coding error that will break your code and needs to be fixed immediately. Impacts `RELIABILITY`.
+  - code smells: A maintainability issue that makes your code confusing and difficult to maintain `MAINTAINABILITY`
 - security hotspots: Normal issues are definitely problems (barring the odd false-positive) but Security Hotspots need a human to decide. Security Hotspot is a security-sensitive piece of code. I.e. it's a place where things could go wrong. Your particular use of that code might be a problem, or it might not. You won't know until you look.
 
 
@@ -24,11 +24,11 @@ High-level steps :
 This is easy as you just have to add following plug-in in your project POM (parent pom in multimodule project) under `<pluginManagement>`.
 
 ```
-				<plugin>
-					<groupId>org.jacoco</groupId>
-					<artifactId>jacoco-maven-plugin</artifactId>
-					<version>0.8.7</version>
-				</plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>0.8.7</version>
+                </plugin>
 ```
 
 That is it.
@@ -62,7 +62,10 @@ Reference:
 https://github.com/jacoco/jacoco/tree/master/jacoco-maven-plugin.test/it/it-report-aggregate
 
 command to run: 
+
+```bash
 mvn install jacoco:report-aggregate
+```
 
 But I couldn't implement it at the end due to many issues that I faced.
 1. First of all, I started facing `suiteXmlFiles is configured, but there is no TestNG dependency` error when I run `mvn install`.
@@ -85,20 +88,20 @@ definition and declare as POM property. Something like below:
 
 Put this as pom property, outside of plugin.
 ```
-<argLine>-your -argline -parameters</argLine>	
+<argLine>-your -argline -parameters</argLine>    
 
 ```
-	
+
 This is how surefire configuration should look like
 ```
 <plugin>
-	<groupId>org.apache.maven.plugins</groupId>
-	<artifactId>maven-surefire-plugin</artifactId>
-	<version>2.19.1</version>
-	<configuration>
-		<argLine>@{argLine}</argLine>
-	</configuration>
-	
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.19.1</version>
+    <configuration>
+        <argLine>@{argLine}</argLine>
+    </configuration>
+
 ```
 
 Helpful links:
@@ -108,7 +111,7 @@ https://stackoverflow.com/a/36305148/2331225
 http://www.ffbit.com/blog/2014/05/21/skipping-jacoco-execution-due-to-missing-execution-data-file/
 
 [official latest JaCoCo plug-in maven config](https://www.eclemma.org/jacoco/trunk/doc/examples/build/pom.xml)
-	
+
 
 ### Message: can't have 2 modules with the following key
 
@@ -116,39 +119,39 @@ when you are integrating a multimodule project with sonarcloud it'll ask you to 
 
 ```
 <properties>
-	<sonar.projectKey>someprojectkey</sonar.projectKey>
-	<sonar.organization>someorg</sonar.organization>
-	<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+    <sonar.projectKey>someprojectkey</sonar.projectKey>
+    <sonar.organization>someorg</sonar.organization>
+    <sonar.host.url>https://sonarcloud.io</sonar.host.url>
 </properties>
 
 ```
-	
+
 but when you run this, sonar will complain with error as follows:
-	
+
 ```
 Error:  Failed to execute goal org.sonarsource.scanner.maven:sonar-maven-plugin:3.9.0.2155:sonar (default-cli) on project someproject: Project 'someprojectkey' can't have 2 modules with the following key: someprojectkey -> [Help 1]
-	
+
 ```
-	
+
 solution to this is to add a module key as below along with three properties suggested by sonarcloud:
-	
+
 ```
 <sonar.moduleKey>${project.groupId}:${project.artifactId}</sonar.moduleKey>
-	
+
 ```
 
 
 ### Sonarcloud analysis types:
-	
+
 There are two types of analysis supported. Automated and CI based.
 When you add a new project, sonar will analyse the code and decide whether it should do automatic analysis or not based on these [limitations](https://sonarcloud.io/documentation/analysis/automatic-analysis/). If sonarcloud finds it ok to do automatic analysis then it'll go ahead and perform it. You'll directly see code quality dashboard. 
-	
+
 If automatic anaysis is not found suitable, then sonar will ask you to configure CI analysis where you have to make changes in you project to add configurations as suggested by sonar during project onboarding process. 
-	
+
 Both of these analysis [can't be active together](https://community.sonarsource.com/t/sonarcloud-task-fails-because-of-ci-analysis-and-auto-analysis-running/22937). If you want CI based analysis, you have to turn off automatic one. (project->administration->analysis types)
-	
+
 I suggest CI analysis over automatic as it is easy to setup and gives more control on when a scan should run. For example, automatic analysis only runs on push on master or merge on master. But with CI based scan, you can ask it run for every push on every branch.
-	
+
 
 ### Sonar tokens
 
@@ -156,9 +159,9 @@ When you configure CI based analysis, sonar will ask you to add a security token
 - SonarCloud: go to your profile->security->generate a new token with any name. Name here doesn't matter, just copy the token value.
 - github: go to you organization landing page->security->create a new org token with name 'SONAR_TOKEN' with value as you copied above.
 - this github token will be used in the github action workflow yml that you will create.
-	
 
-	
+
+
 ### excluding files from duplication check from sonar cloud:
 
 Next option is to exclude one of these files from duplication check by adding
@@ -168,8 +171,8 @@ Next option is to exclude one of these files from duplication check by adding
   your file paths
 </sonarcube.cpd.exclusions>
 ```
-	
+
 in pom.xml
-	
+
 link : https://docs.sonarqube.org/latest/project-administration/narrowing-the-focus/
 

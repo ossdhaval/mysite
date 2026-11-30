@@ -4,34 +4,34 @@
 
 install postgres using docker:
 
-```
+```bash
 sudo docker run --name postgresql-container -p 5432:5432 -e POSTGRES_PASSWORD=secretpw -d postgres
 ```
 
 If you have already created the container above, then just start it
 
-```
+```bash
 sudo docker start postgresql-container
 ```
 
 start PGadmin (but this was not able to query the db and giving internal server errors):
 
-```
+```bash
 docker run --rm -p 5050:5050 thajeztah/pgadmin4
 ```
 
 login to the postgres container shell:
-```
+```bash
 sudo docker exec -ti p1 bash
 ```
 
 then switch to default user
-```
+```bash
 su postgres
 ```
 
 start psql
-```
+```bash
 psql
 ```
 
@@ -43,7 +43,7 @@ Good referece : https://www.digitalocean.com/community/tutorials/how-to-install-
 
 once installed you can start and stop postgres using command like below:
 
-```
+```bash
 sudo systemctl start postgresql.service
 ```
 
@@ -53,7 +53,7 @@ sudo systemctl start postgresql.service
 
 During installation, postgres has created a new **linux** user called `postgres` you can use this login:
 
-```
+```bash
 sudo -u postgres psql
 ```
 
@@ -61,13 +61,13 @@ sudo -u postgres psql
 
 first create a linux user: 
 
-```
+```bash
 sudo adduser crux_integ
 ```
 
 Create new db user with same name as linux user
 
-```
+```bash
 sudo -u postgres
 
 createuser --interactive
@@ -80,7 +80,7 @@ In PostgreSQL, a database is a self-contained unit of data storage, while a sche
 
 Create db
 
-```
+```bash
 sudo -i -u postgres
 
 createdb crux_db
@@ -88,7 +88,7 @@ createdb crux_db
 
 connect using new user to new db
 
-```
+```bash
 sudo -i -u crux_user
 
 psql -d crux_db
@@ -99,8 +99,8 @@ or
 
 Set the password for db user
 
-```
-crux_db=#  ALTER USER crux_user PASSWORD 'secretpw';
+```sql
+ALTER USER crux_user PASSWORD 'secretpw';
 ```
 
 List all available users:
@@ -137,11 +137,11 @@ crux_db=#  \q
 
 ## Install PGAdmin
 
-```
-// to add PGadmin repository to your system
+```bash
+# to add PGadmin repository to your system
 curl https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo apt-key add
 sudo sh -c 'echo "deb https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list && apt update'
 
-// actually installs PGAdmin
+# actually installs PGAdmin
 sudo apt install pgadmin4
 ```

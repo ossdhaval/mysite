@@ -45,7 +45,7 @@ We will go with minikube here.
 
 reference : https://minikube.sigs.k8s.io/docs/start/
 
-```
+```bash
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
 
 sudo dpkg -i minikube_latest_amd64.deb
@@ -55,13 +55,13 @@ minikube start
 
 Now install kubectl :
 
-```
+```bash
 sudo snap install kubectl --classic
 ```
 
 Starting kubernetes dashboard :
 
-```
+```bash
 minikube dashboard
 ```
 
@@ -78,19 +78,19 @@ minikube dashboard
 
 Create a pod
 
-```
+```bash
 kubectl run my-first-pod --image=nginx:alpine
 ```
 
 check if the pod has been created 
 
-```
+```bash
 kubectl get all
 ```
 
 Accessing service on that Pod :
 
-```
+```bash
 kubectl port-forward my-first-pod 8080:80
 ```
 
@@ -102,7 +102,7 @@ here in command, 8080 is external port, request to which is being forwarded to i
 
 deleting the pod
 
-```
+```bash
 kubectl delete pod my-first-pod
 ```
 
@@ -113,7 +113,7 @@ Simple yaml :
 
 use create, apply commands when creating pod using yaml. If you are not using yaml then you can directly use 'kubectl run' as mentioned above.
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -131,38 +131,38 @@ spec:
 
 To create pod:
 
-```
+```bash
 kubectl create -f ~/code/docker-kubernetes/dk/src/nginx.pod.yaml --save-config
 ```
 
 To get list:
 
-```
+```bash
 kubectl get all
 ```
 
 To get more details about pod :
 
-```
+```bash
 kubectl describe pod my-nginx
 ```
 
 To get access to shell of the container running inside the pod :
 
-```
+```bash
 kubectl exec my-nginx -it sh
-(you can find your html files hosted with nginx under '/usr/share/nginx/html/' )
 ```
+(you can find your html files hosted with nginx under `/usr/share/nginx/html/` )
 
 To delete the pod :
 
-```
+```bash
 kubectl delete -f ~/code/docker-kubernetes/dk/src/nginx.pod.yaml
 ```
 
 Configuring liveness and readiness probs : 
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -210,7 +210,7 @@ deployment is a wrapper around replicaset. Plus, deployment also adds support fo
 
 yaml of replicaset and deployment are almost same.
 
-```
+```yaml
 apiVersion: apps/v1 # this is mandatory attribute
 kind: Deployment
 metadata:
@@ -242,35 +242,35 @@ Here, deployment will look for templates that has matching labels as mentioned i
 
 to start the deployment :
 
-```
+```bash
 kubectl create -f ~/code/docker-kubernetes/dk/src/frontend.deployment.yaml --save-config
 ```
 
 To get info about deployment :
 
-```
+```bash
 kubectl describe deployment my-frontend
 ```
 
 To see all the deployments along with their labels :
 
-```
+```bash
 kubectl get deployment --show-labels
 ```
 
 To see deployment with a certain label :
 
-```
+```bash
 kubectl get deployment -l app=frontend
 ```
 
 To scale a running deployment :
-```
+```bash
 kubectl scale -f ~/code/docker-kubernetes/dk/src/frontend.deployment.yaml --replicas=4
 ```
 
 or if you want to do via yaml then put the 'replica' entry in yaml as given above and then run apply as below:
-```
+```bash
 kubectl apply -f ~/code/docker-kubernetes/dk/src/frontend.deployment.yaml
 ```
 

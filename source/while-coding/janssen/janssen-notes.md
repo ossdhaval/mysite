@@ -1,8 +1,11 @@
 # Janssen Notes
 
-Note : many times docs mention that run this command from 'Inside the Gluu Server chroot', or 'run it from gluu container' etc. All this means one thing that you first login to the gluu container using
+Note : many times docs mention that run this command from 'Inside the Gluu Server chroot', or 'run it from gluu container' etc. All this means one thing that you first login to the gluu container using:
 
+```bash
 /sbin/gluu-serverd login
+```
+
 and then run commands.
 
 
@@ -410,7 +413,11 @@ create a E2 instance ( 1 cpu, 2gb ram, 10 gb hdd, enable https, boot
 image = ubuntu 18 )
 
 Open browser shell from GCP dashboard 'ssh' dropdown
+
+```bash
 sudo su
+```
+
 start following 
 https://gluu.org/docs/gg/4.1/installation/#install-the-gluu-gateway-package
 
@@ -442,9 +449,13 @@ firewall : select 'allow HTTPS traffic'
 3) create public key on your local machine from where you need ssh access to GCP vm
 and paste public key in 'enter public key' text area
 Note on how to get public key :
+
+```bash
 cd ~/.ssh
-cat id_dsa.pub ( if this file exists then copy the content from it and paste it in the GCP text area)
-if this file doesn't exist then run command 'ssh-keygen -o' to generate this file and copy the content from it to GCP text area)
+cat id_dsa.pub
+```
+( if this file exists then copy the content from it and paste it in the GCP text area)
+if this file doesn't exist then run command `ssh-keygen -o` to generate this file and copy the content from it to GCP text area)
 
 When you paste public key in the 'enter public key' area, GCP will auto detect user
 name from public key and display it on the left of the text area. 
@@ -458,7 +469,10 @@ you can click on drop-down under 'connect' column, and select
 click 'create'
 Once your VM is creaeted and if you have done ssh setup like in above 1,2,3, then you
 can connect to your vm from your local machine using command below :
+
+```bash
 ssh -i ~/.ssh/id_rsa dhaval@34.123.24.4
+```
 here 'dhaval' is username that we noted in 3 above, and IP is 'external ip' 
 as mentioned on gcp 'vm instances' dashboard.
 
@@ -564,10 +578,18 @@ openssl enc -d -aes-256-cbc -in setup.properties.last.enc -out setup.properties
 ```
 
 Now, before you acan access UI from you local machine, you have to make 
-following entry in hosts file of your OS ( for ubuntu : /etc/hosts )
+following entry in hosts file of your OS ( for ubuntu : `/etc/hosts` )
+
+```bash
 sudo vim /etc/hosts
+```
+
 make an entry like : 
+
+```
 10.128.0.4      gluuserver.gluu.org
+```
+
 Here, IP is external IP as mentioned in the 'vm dashboard' of gcp, 
 while gluuserver.gluu.org is host name that you have given during setup script execution.
 Once this is done, you can access gluu server at 
@@ -581,12 +603,16 @@ and password as mentioned during the setup prompts. In this case 't1Wi&hUdXwvm'.
 handy gluu commands
 ===========================
 https://gluu.org/docs/gluu-server/4.2/operation/services/
+
+```bash
 systemctl status [service name]
 systemctl start [service name]
 systemctl stop [service name]
 systemctl restart [service name]
 
-eg. : systemctl restart oxd-server
+# eg. :
+systemctl restart oxd-server
+```
 
 ==============================
 Configure oxd in GCP :
@@ -619,7 +645,10 @@ I suggest you don't use your external IP in oxd config file as external ip may c
 everytime you restart your local system. Better use ['*'].
 
 Now restart oxd service using :
+
+```bash
 systemctl restart oxd-server
+```
 
 Now we need to configure GCP firewall to allow traffic on port 8443.
 Go to your gcp dashboard of your project -> search 'firewall' -> open the firewall 
@@ -628,11 +657,14 @@ named 'default-allow-https' and edit it to add 8443 in the port list as below.
 
 
 now if you try the health check url, you'll get response as below :
+
+```json
 {
    "application": "oxd",
    "version": "4.2.3.Final",
    "status": "running"
 }
+```
 
 3) I couldn't successfully execute the third step of configuring letsencrypt certificates. This is due to the fact that in order to get a letsencrypt. but if whole gluu server is install on development machine then you don't need to do this.
 
@@ -662,13 +694,12 @@ Uninstallation
 
 For Ubuntu Server 20.x and Ubuntu Server 18.04.x, run the following commands:
 
+```bash
 /sbin/gluu-serverd disable
-
 /sbin/gluu-serverd stop
-
 apt remove gluu-server
-
 rm -fr /opt/gluu-server.save
+```
 
 
 
@@ -687,14 +718,25 @@ checked
 
 it was found to be active-running.
 then entered gluu shell and from there check individual service status
+
+```bash
 systemctl status oxauth
 systemctl status identity
+```
+
 both returned with 'jetty not running' status.
 then went to start individual service manually so that I can debug the failure
 better. For that,
+
+```bash
 /opt/dist/scripts/oxauth start
+```
+
 to see all the parameters being passed
+
+```bash
 /opt/dist/scripts/oxauth status
+```
 
 ----------
 getting 
@@ -787,14 +829,20 @@ Use steps as mentioned here : https://github.com/eerolat/setup-google-linux
 
 in short, while creating linux VM : 
 under `management` -> automation -> startup script text area. Paste the line below:
-`   wget https://github.com/eerolat/setup-google-linux/raw/master/install.sh
-   sh install.sh -u myusername mypassword`
+
+```bash
+wget https://github.com/eerolat/setup-google-linux/raw/master/install.sh
+sh install.sh -u myusername mypassword
+```
 
 Here use and password can be anything. Same you have to use when connecting via RDP client from your local machine like remmina.
 
 for example:
-`wget https://github.com/eerolat/setup-google-linux/raw/master/install.sh
-   sh install.sh -u dhaval work`
+
+```bash
+wget https://github.com/eerolat/setup-google-linux/raw/master/install.sh
+sh install.sh -u dhaval work
+```
 
 Remember, only try to connect via UI after sometime of starting the vm. Like 10 mins. 
 
@@ -2017,11 +2065,13 @@ sudo python3 install.py --args="-t"
 
 To install without test data load:
 
-`sudo python3 install.py`
+```bash
+sudo python3 install.py
+```
 
 Load test data separately from installation process: 
 
-```
+```bash
 cd /opt/jans/jans-setup/
 sudo python3 setup.py -t -x -n
 ```
@@ -2030,12 +2080,11 @@ After successful execution, you have a working Janssen setup.
 
 Now, to access Janssen end-points, please map `IP` address of your Janssen server with name of Janssen server which you provided during install process. This mapping needs to be in `/etc/hosts` file of host from where you intend to access the end-point URLs. Once this mapping is done, you can access below mentioned end-points to verify your Janssen installation:
 
-
-    |Service           | Example endpoint                                                       |   
-    |------------------|------------------------------------------------------------------------|
-    |Auth server       | `https://demoexample.jans.io/.well-known/openid-configuration`         |
-    |fido2             | `https://demoexample.jans.io/.well-known/fido2-configuration`          |
-    |scim              | `https://demoexample.jans.io/.well-known/scim-configuration`           |   
+| Service     | Example endpoint                                               |
+|-------------|----------------------------------------------------------------|
+| Auth server | `https://demoexample.jans.io/.well-known/openid-configuration` |
+| fido2       | `https://demoexample.jans.io/.well-known/fido2-configuration`  |
+| scim        | `https://demoexample.jans.io/.well-known/scim-configuration`   |
     
 
 ### no prompt installation
@@ -2072,11 +2121,15 @@ You can get code for Janssen modules from Github repository [here](https://githu
 
 In the directory where you want to create your workspace, you can clone the module as below:
 
-`git clone https://github.com/JanssenProject/jans-auth-server`
+```bash
+git clone https://github.com/JanssenProject/jans-auth-server
+```
 
 #### Build
 
-`cd jans-auth-server`
+```bash
+cd jans-auth-server
+```
 
 At this point, you should be able to successfully compile the module using `mvn compile`
 
@@ -2090,9 +2143,11 @@ In order to be able to run tests, your code in your local workspace should be ab
 
 At the most basic level, a profile is a directory, with the same name as your server and contains files that enable your code to connect with Janssen server. In following steps, We will create profile directory where your code is and put required files under it. During it's installation, the Janssen server has already created these files for us to copy.
 
-1) Get profile name which we will be using. Run this command where Janssen server is installated.
+1) Get profile name which we will be using. Run this command where Janssen server is installated:
 
-`cat /opt/jans/jans-setup/output/test/jans-auth/client/config-oxauth-test-data.properties | grep clientKeyStoreFile | cut -d "/" -f2 | cut -d "/" -f1`
+```bash
+cat /opt/jans/jans-setup/output/test/jans-auth/client/config-oxauth-test-data.properties | grep clientKeyStoreFile | cut -d "/" -f2 | cut -d "/" -f1
+```
 
  Output of this command is the profile name that you need to use in following steps. Generally, this name is same as name of your Janssen server.
 
@@ -2116,9 +2171,10 @@ These steps are only needed if we need to run build and tests on a different mac
 
 Copy `/etc/certs/httpd.crt` from CE server to `<path>/httpd.crt` or run:
 
-`openssl s_client -connect <ce-server>:443 2>&1 |sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /tmp/httpd.crt`
-
-`/opt/jre/bin/keytool -import -alias jans_http -keystore /opt/jre/lib/security/cacerts -file /tmp/httpd.crt`
+```bash
+openssl s_client -connect <ce-server>:443 2>&1 |sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > /tmp/httpd.crt
+/opt/jre/bin/keytool -import -alias jans_http -keystore /opt/jre/lib/security/cacerts -file /tmp/httpd.crt
+```
 
 
 2) Fill the right configuration `cibaEndUserNotificationConfig`. It's in `jansConfDyn` in ou=jans-auth,ou=configuration,o=jans. After restart Jans Auth server:
@@ -2227,7 +2283,7 @@ You should be able to run test cases successfully.
 
 ### Run janssen test suite using intellij IDE:
 
-- go to `run/configuration'
+- go to `run/configuration`
 - click on `+` on top left corner to add new configuration
 - select `testng`
 - and then select `suite`, give path to `testng.xml`. Remove existing `-ea` vm param and give `VM options` as required. Note: At times you'l see that `vm options`  are not being effective. To fix this, put same params in `test runner params`.

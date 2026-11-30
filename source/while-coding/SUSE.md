@@ -44,8 +44,8 @@ This means that package `prometheus-simpleclient-java-common` in repository `Fac
 
 ### imp commands
 
-`zypper lr -u` to list all the repo
-`zypper rr <repo_alias>` to delete repo
+- `zypper lr -u` to list all the repo
+- `zypper rr <repo_alias>` to delete repo
 
 ### links:
 

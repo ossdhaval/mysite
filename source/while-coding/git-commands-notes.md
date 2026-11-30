@@ -24,39 +24,40 @@ or
 
 `git remote set-url origin https://github.com/ossdhaval/gsg-giftrecommender-service.git`
 
-Command to rename remote repo
+Command to rename remote repo:
 
-```
-
+```bash
 git remote rename origin jans-home
-
 ```
 
 Command to get help on any git command :
 
-```
+```bash
 git help pull
 ```
 
 or to see usage of a git command :
 
-```
+```bash
 git add -h
 ```
 
 clone existing repo :
 
-```
+```bash
 git clone https://github.com/libgit2/libgit2
 ```
 
 Deleting files from your workspace that are commited or pushed :
-```
+```bash
 git rm <filename>
 ```
 
 Deleting directory ( and files inside them ) from your workspace that are commited or pushed :
+
+```bash
 git rm <dirname> -r
+```
 
 Note : difference between removing files directly from file system Vs 'git rm' :
 If you remove file directly, it becomes an untracked change in 'git status' which then you
@@ -69,13 +70,22 @@ then it becomes a untracked changed that you have to add to the staging area. If
 it using 'git mv' then it'll move the file and stage it as well for next commit.
 
 to move a file from sub-directory to current dir :
+
+```bash
 git mv gsg-event-service/pom.xml .
+```
 
 To move a directory ( and all file in it ) from a subdirectory to current dir :
+
+```bash
 git mv  gsg-event-service/src .
+```
 
 To avoid entering username and password everytime when you do git push :
+
+```bash
 git remote set-url origin https://ossdhaval:open\$5github@github.com/ossdhaval/gsg-shared-kernel.git
+```
 note that the '\' before $ is because $ is considered as special character and hence needed an escape character.
 
 
@@ -86,7 +96,7 @@ Note : HEAD is case-sensitive. Also, this will show all the commits coming from 
 
 To see commit history of current branch after it was created from the target branch
 
-```
+```bash
 git log main..
 ```
 
@@ -110,13 +120,13 @@ to limit commits use option
 
  To check what all changes a particular file has gone through(even deleted files)
 
- ```
+```bash
  git log -- */cli-agama.md
  ```
 
 To get list of commits that are not in main branch but are made to your current branch with details of files that are changed:
 
-```
+```bash
 git log main.. --stat
 ```
 
@@ -150,18 +160,24 @@ Date:   Wed Nov 6 10:41:16 2024 +0530
 
 
  To see status of all files with short representation of status :
-```
+```bash
 git status --short
 ```
 
 
-To add all untracked and modified tracked files and folders recursively in git staging area ( ready for next commit )
+To add all untracked and modified tracked files and folders recursively in git staging area ( ready for next commit ):
+
+```bash
 git add -A
+```
 ( 'git add' will just do it for files in current directory and not recursively )
 
 
-To remove a file after adding it to tracked changes using 'git add'
+To remove a file after adding it to tracked changes using 'git add':
+
+```bash
 git reset <file_name>
+```
 
 Branch information :
  
@@ -169,9 +185,15 @@ Branch information :
  So when you say `git commit`, git first looks at where the HEAD is pointing, and then it'll move that branch pointer to point to new commit. 
 
 There are two useful command to understand current branches and their status more :
+
+```bash
 git log --oneline --decorate --all
+```
 and 
+
+```bash
 git remote show origin
+```
 
 First command shows which all branches you have in local, at which commit they are pointing to, and which one is your current working directory branch ( pointed to by HEAD ). 
  
@@ -214,7 +236,7 @@ dhaval@thinkpad:~/IdeaProjects/Janssen/home$
 Branch (i.e tracking branch) :
 
 Most of the local branches that get created during clone are tracking branches. Which means they are tracking a remote branch. You can see which local tracking branch is tracking which remote branch, you can do it with 
-```
+```bash
 git branch -vv 
 ```
 
@@ -225,13 +247,13 @@ git branch -vv
  
 Now, you can link-up your local branch to a remote tracking branch for ease of use. If you do, git automatically knows which remote branch a local branch pushes to or fetches from. If you want to see which of your local branches are linked to which remote-tracking branches, you can use
  
- ```
+```bash
  git branch -vv
  ```
 
 if you want to see complete list of branches on the remote (i.e github) for this repo:
 
-```
+```bash
 git branch -r
 ```
  
@@ -260,7 +282,7 @@ git branch -r
  
 `git checkout -b 'feature-1'` - Create and switch to new branch
  
-```
+```bash
  git branch --set-upstream-to origin/feature-1
  git push 
 ```
@@ -268,7 +290,7 @@ Above sets remote tracking branch for current branch
  
  or you can do 
  
-```
+```bash
  git push origin feature-1:feature-1
 ``` 
  
@@ -340,7 +362,7 @@ There are three ways to which files should git ignore:
     .vscode
     ```
   - run the command below to make a settings entry in your global git config file which is usually at your home directory `~/.gitconfig`
-    ```
+```bash
     git config --global core.excludesFile '~/code/personal-configs/git-global-ignore-settings'
     ```
   - after this `.vscode` directory will be ignored everywhere in all your repositories on this machine
@@ -381,36 +403,58 @@ GitHub maintains a fairly comprehensive list of good .gitignore file examples fo
 some useful patterns :
 
 ### ignore all .a files
+```gitignore
 *.a
+```
 
 ### but do track lib.a, even though you're ignoring .a files above
+```gitignore
 !lib.a
+```
 
 ### only ignore the TODO file in the current directory, not subdir/TODO
+```gitignore
 /TODO
+```
 
 ### ignore all files in any directory named build
+```gitignore
 build/
+```
 
 ### ignore doc/notes.txt, but not doc/server/arch.txt
+```gitignore
 doc/*.txt
+```
 
 ### ignore all .pdf files in the doc/ directory and any of its subdirectories
+```gitignore
 doc/**/*.pdf
+```
 
 How to see what changes have you made to files and are not staged or staged but are not commited :
 
+```bash
 git diff
+```
 
-To see what you’ve changed but not yet staged, type git diff with no other arguments
+To see what you’ve changed but not yet staged, type `git diff` with no other arguments
 
-If you want to see what you’ve staged that will go into your next commit, you can use git diff --staged. This command compares your staged changes to your last commit
+If you want to see what you’ve staged that will go into your next commit, you can use `git diff --staged`. This command compares your staged changes to your last commit
 
  
  
 To push your changes to remote repo :
+
+```bash
 git push remote-name branch-name
-example: git push origin master
+```
+
+example:
+
+```bash
+git push origin master
+```
 this will ask for github username and password. 
 
 Guidlines for git commit messages from PRO-git:
@@ -452,7 +496,7 @@ rebase essentially brings in commit5 from remote into your local repo and then p
  
 To use this option :
 
-```
+```bash
 git pull --rebase
 ```
 
@@ -468,7 +512,7 @@ git pull --rebase
  
  - If your feature branch is public (i.e pushed to github) then use merge as merge doesn't change SHA of existing commits but creates a new merge commit (to avoid this, many people use rebase as below)
  
-```
+```bash
  git switch main
  git pull
  git switch feature
@@ -477,7 +521,7 @@ git pull --rebase
  
  - if your feature branch is still only on your local then use rebase as rebase creates a linear history by getting commits from main to your branch (keeping the SHA same) and then recreating your commits on top of those (SHA changes for your commits). It is said `rebase feature onto main`
  
- ```
+```bash
  git switch main
  git pull
  git switch feature
@@ -491,7 +535,7 @@ git pull --rebase
 
 How to remove files from 'Changes not staged for commit' category of git status :
 
-```
+```bash
 git checkout <file>
 ```
 git checkout essentially overwrites your local modified file by latest copy from local branch.
@@ -507,7 +551,7 @@ This means you have one commit that you have not pushed.
 
 To see what is going to get committed in next push :
 
-```
+```bash
 git log --stat
 ```
 
@@ -519,21 +563,21 @@ Different file states in git :
 
 
 - Unstaged : untracked files + modified tracked files
-    ```
+```bash
     git add
     ```
 - Staged : files that are ready to go in next commit
-    ```
+```bash
     git commit
     ```
 
 - Committed files to local branch
-    ```
+```bash
     git log --stat
     ```
 
 - Pushed to remote repo
-    ```
+```bash
     git log --stat
     ```
 
@@ -541,37 +585,23 @@ Git file moving through various states :
 
 - when you create a new file, it is untracked :
 
-
 now make this a tracked file :
-
-
-
-
-
-
 
 Now to change it back to untracked :
 
-
-
-
-
-
-
 To untrack everything which is there in staging area :
-```
+```bash
 git reset
 ```
 
 How to remove files from 'Changes not staged for commit' category of git status :
-```
+```bash
 git restore <file>
-or
+# or
 git checkout <file>
 ```
 
-git checkout essentially overwrites your local modified file by latest copy from local branch.
-
+`git checkout` essentially overwrites your local modified file by latest copy from local branch.
 
 add to the staging area :
 
@@ -584,91 +614,41 @@ Now commit these files to local git branch :
 see your commit in local branch log :
 
 Now roll back commit which still in local brach and not pushed to shared repo :
-```
+```bash
 git reset --soft HEAD~
 ``` 
-( --mixed will undo the commit + it'll unstage the changes from staging area,  but will leave changes in the working copy as is.
---hard will undo the commit, unstage the changes and update the working copy with what is in the local branch)
+( `--mixed` will undo the commit + it'll unstage the changes from staging area, but will leave changes in the working copy as is.
+`--hard` will undo the commit, unstage the changes and update the working copy with what is in the local branch)
 
 Now push commit to remote repo 
 
-
-
 First commit them back in :
-
-
-
-
-
 
 see Git log to confirm what is going to get pushed :
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Now push to remote :
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 check the git log of remote repo to see that the commit has been made :
-
-
-
-
-
-
 
 Now undo commit from remote repo :
 (ref: https://gist.github.com/gunjanpatel/18f9e4d1eb609597c50c2118e416e6a6)
 
 first check if you are on the right branch by running git status. Then
 
-```
+```bash
 git revert a81b684513aa2d3faa2cced70460797cc8397528
 ```
 this will not rewrite the history unlike reset above
 
 This can also be done using reset (not recommended as rewrites history) :
-```
+```bash
 git reset a81b684513aa2d3faa2cced70460797cc8397528 --hard
 ```
 (here commit number is the commit which you want to point to going foward. i.e all the commits after
 this one will be removed from github, also from insights>network )
 
 and then run :
-```
+```bash
 git push origin main -f
 ```
 
@@ -676,14 +656,14 @@ git push origin main -f
 storing your changes in a separate branch :
 
 Suppose you are working on branch B1. You have made changes to certain files. You now think that these changes are not required for now and you want to store these changes as a separate branch and come back to B1 and start working on that. For example : I was working on a project where first I tried to integrate with RDBMS using JPA. All these changes were pushed to B1. Then I started to make changes on my local to integrate with DynamoDB instead of RDBMS. But that didn't go well. So, Now I wanted to go back to last commited changes on B1 without loosing my DynamoDB changes. So I decided that I'll create a new branch and store DynamoDB changes on a that branch. And then again switch back to B1 and continue working on RDBMS. Below is the sequence of commands that helped.
-```
+```bash
 git branch NoSQL
 git checkout NoSQL
 ```
 now you'll see that master, NoSQL and origin/master are on the same commit using 'git log'
 
 commit 009ed95a6d83e5b899b5c864a8b84bf72cbb4740 (HEAD -> NoSQL, origin/master, master)
-```
+```bash
 git status
 
 git add .
@@ -695,6 +675,8 @@ git push origin NoSQL
 git checkout master
 ```
 In case you have made direct changes in your code from github ( or someone else has committed changes in the branch ) and you want to make your local branch updated with those changes then :
+
+```bash
 git checkout
 Your branch is behind 'origin/dhaval-development' by 40 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
@@ -707,6 +689,7 @@ Fast-forward
  package.json |  9 +++------
  2 files changed, 27 insertions(+), 6 deletions(-)
  create mode 100644 Jenkinsfile
+```
 
 
 `git fetch <remote>` brings all data about that remote to your local machine, including references of new branches that are created on remote server by others.
@@ -728,7 +711,7 @@ It’s also important to note that when you do a fetch that brings down new remo
 
 To merge this work into your current working branch, you can run git merge origin/serverfix. If you want your own serverfix branch that you can work on, you can base it off your remote-tracking branch:
 
-```
+```bash
 $ git checkout -b serverfix origin/serverfix
 Branch serverfix set up to track remote branch serverfix from origin.
 Switched to a new branch 'serverfix'
@@ -752,23 +735,21 @@ https://stefanbauer.me/articles/how-to-keep-your-git-fork-up-to-date
  
 Syntax:
  
-```
+```bash
 git show branch-name:relative-path-of-file
 ```
 
 Example:
 
-```
+```bash
 git show pull-request-decoration:.github/workflows/build-with-coverage.yml
 
 ```
  
 #### To store credentials for 18 hours:
 
-```
-
+```bash
 git config --global credential.helper "cache --timeout 64800"
-
 ```
 
 #### add description to your commit using command line.
@@ -780,7 +761,7 @@ git config --global credential.helper "cache --timeout 64800"
  - leave a line blank and then put your description
  - `ctrl+o`
  - enter
- - `ctrl+x
+ - `ctrl+x`
  
 #### resolving git merge conflicts:
  
@@ -807,7 +788,7 @@ remember that when cherry picking, you don't have to mention the source-branch. 
 
 By default cherry pick will bring in the changes from source commit and commit them to your branch. See the command below. (you can use -n option if you don't want to commit the incoming changes. Then it'll just stage those changes, which you can edit and manually merge. This is very useful)
  
-```
+```bash
  $ git cherry-pick -S e43a6
 Finished one cherry-pick.
 [master]: created a0a41a9: "More friendly message when locking the index fails."
@@ -816,7 +797,7 @@ Finished one cherry-pick.
  
  Or cherry pick a range of commits. Notice the `^` character at the end of first commit. This is to indicate to git to include that commit as well in cherry pick:
  
- ```
+```bash
  git cherry-pick -S dc99f87656a952f3548c320c6459278876f9f7b7^..6967cfc4751c87579c563ba9cbb3721116b72be0
  ```
  
@@ -836,7 +817,7 @@ You can edit conflicted file and resolve the conflict, run `git add` to add that
  
  > Note: when you cherry-pick a commit, git essentially generates a new commit. And if the original commit had a signature (using -S), then new commit **will not** have that signature. If you want to add signature to new commit as well, use `-S` with cherry-pick as well.
  
-  ```
+```bash
  git cherry-pick -S 2493781^..c5e9df3
  ```
 
@@ -848,13 +829,13 @@ You can edit conflicted file and resolve the conflict, run `git add` to add that
  
 ### Reset a branch to be same as remote branch
  
- ```
+```bash
  git reset --hard origin/<branch-name>
  ```
 
 ### using sparse checkout to just check out one directory from monorepo
  
-```
+```bash
 4581  02/02/22 11:24:08 mkdir jans-evelen
 4582  02/02/22 11:24:15 cd jans-evelen/
 4583  02/02/22 11:24:20 git init
@@ -902,13 +883,13 @@ You can edit conflicted file and resolve the conflict, run `git add` to add that
 
 remove all the untracked files from repo
  
-```
+```bash
 git clean -f
 ```
 
 remove all untracked, ignored files plus directories. 
 
-```
+```bash
 git clean -dxf
 ```
 
@@ -922,13 +903,13 @@ git clean -dxf
  
  ### check commit signatures 
  
- ```
+```bash
  git log --show-signature
  ```
 
  ### How to create commit without any code change (empty commit)
  
- ```
+```bash
  git commit --allow-empty -S -m 'docs: no changes required'
  ```
 
@@ -936,37 +917,37 @@ git clean -dxf
  
  To stash whatever you have now (tracked + untracked)
  
- ```
+```bash
  git stash push -u -m 'my stash message'
  ```
  
  To get the last stash reapplied (`--index` will stage the files again which were previously staged)
  
- ```
+```bash
  git stash apply --index
  ```
  
  List all awailable stashes:
  
- ```
+```bash
  git stash list
  ```
  
  See contents of a particular stash:
  
- ```
+```bash
  git stash show stash@{0}
  ```
  
  Delete or drop a stash
  
- ```
+```bash
  git stash drop stash@{0}
  ```
  
  Apply stash by name
  
- ```
+```bash
  git stash apply stash^{/my_stash_name}
  ```
  
@@ -974,7 +955,7 @@ git clean -dxf
  
  Use below command as one-time setting 
  
- ```
+```bash
  git config --global commit.gpgsign true
  ```
  
@@ -985,7 +966,7 @@ git clean -dxf
 
 ### mentioning someone else as author in a commit
  
- ```
+```bash
  git commit --author="temp-ossdhaval" -S -m 'message'
  ```
 
@@ -1010,7 +991,7 @@ git clean -dxf
  
  - Before raising a PR for your feature branch, if you want to know if PR will get merge conflict with base branch(let's say main) or not, then do this locally on your system:
  
-```
+```bash
  # make sure you are on feature branch
  git switch feature-branch
  
@@ -1041,37 +1022,37 @@ git clean -dxf
  ## Create a patch
 
  Of uncommitted changes
-```
+```bash
 git diff > my_patch.diff
 ```
 
 Generate a Patch for Staged Changes
-```
+```bash
 git diff --cached > my_patch.diff
 ```
 
  Generate a Patch for the Last Commit
- ```
+```bash
 git format-patch -1
 ```
 
 ## Apply a patch
 
 apply a patch file
-```
+```bash
 git apply my_patch.diff
 ```
 
 # copy a file from a different branch to your current branch
 
-```
+```bash
 git checkout <other-branch-name> file-path
 ```
 file will be added to the same location in your branch as the other branch.
 
 # add all files except one
 
-```
+```bash
 git add . :^mkdocs.yml
 ```
  
@@ -1090,7 +1071,7 @@ Aborting
 
 Solution:
 
-```
+```bash
 # create a stash, this will clear your branch of any uncommitted changes and 
 git stash
 
@@ -1110,9 +1091,9 @@ When you want to review a PR by testing it locally on your computer, you usually
 
 If you want to checkout PR number 1234 locally run the command below. It'll fetch the pr and create a local branch `any-name` on your local.
 
-```
+```bash
 git fetch origin pull/1234/head:any-name
 ```
-```
+```bash
 git checkout any-name
 ```

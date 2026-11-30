@@ -20,20 +20,20 @@ For commandline, there is a confusion caused by name of lxd client, which is cal
 
 On Ubuntu:
 
-```
+```bash
 sudo apt-get install lxd
 ```
 
 Now check status :
 
-```
+```bash
 systemctl status snap.lxd.daemon
 ```
 
 
 Start LXD:
 
-```
+```bash
 systemctl start snap.lxd.daemon
 ```
 
@@ -43,7 +43,7 @@ Add your user:
 If you want to run your lxc command without using `sudo` everytime, you should
 have your user name in lxd group. To check:
 
-```
+```bash
 getent group lxd
 ```
 
@@ -56,7 +56,7 @@ lxd:x:131:dhaval
 here `dhaval` is my username, that is already made part of lxd group at the installation time.
 In case your user is not part of the group then you can add it using 
 
-```
+```bash
 sudo gpasswd -a dhaval lxd
 ```
 
@@ -84,14 +84,11 @@ dhaval@thinkpad:~/IdeaProjects/Janssen$
 ### Steps to create and setup an lxc container
 
 1. select linux distribution from new image server, https://images.lxd.canonical.com/. Note down values in first three columns of the container that you want (distribution, release, architecture) and then run 
-    ```
+    ```bash
     sudo lxc launch ubuntu:22.04 ubuntu-container
     ```
-    
 
-```
-Note: If you have built container from custom image of (ubuntu-20-4-base), then all the setup till step 7 are already in place. You can try connecting via ssh using user (dev) password (dev)
-```    
+    > Note: If you have built container from custom image of (ubuntu-20-4-base), then all the setup till step 7 are already in place. You can try connecting via ssh using user (dev) password (dev)
     
 2. list your container using `lxc ls`
 
@@ -145,7 +142,7 @@ The easiest way by far to build an image with LXD is to just turn a container in
 
 This can be done with:
 
-```
+```bash
 lxc launch ubuntu:14.04 my-container
 lxc exec my-container bash
 <do whatever change you want>
@@ -166,7 +163,7 @@ you can create new containers from this image:
 
 ### creating lxc with ip mapping
     
-```
+```bash
 snap install lxd
 snap refresh
 lxd init # Default settings looks good. I only specifid dir storage method to access container filesystem /var/snap/lxd/common/lxd/storage-pools/default/containers/ubuntu20/rootfs/
@@ -200,11 +197,11 @@ sudo firewall-cmd --reload
 ```
 
 2) Above will open port 22, you can check this by 
-```
+```bash
 sudo ss -tulwn | grep LISTEN
 ```
 3) now you can send file from container. Make sure that destination directory has permissions 777.
-```
+```bash
 scp gluudb-dump.sql dhaval@192.168.1.19:/home/dhaval/
 ```
 
@@ -214,7 +211,7 @@ scp gluudb-dump.sql dhaval@192.168.1.19:/home/dhaval/
 From above steps, follow 1, 2 on LxD container.
 3rd, from host run
 
-```
+```bash
 scp gluudb-dump.sql dev@192.168.1.19:/home/dhaval/
 ```
 (note: I tried to use `root` but couldn't find the password. So i used a custom created `dev` user with `dev` as password and it worked)
@@ -243,7 +240,7 @@ Solution is from here: https://discuss.linuxcontainers.org/t/containers-do-not-h
 
 How I applied above solution is by creating a `.sh` script with content as below on host machine (where lxc is installed):
 
-```
+```bash
 for ipt in iptables iptables-legacy ip6tables ip6tables-legacy;
 do
         sudo $ipt --flush;
@@ -258,19 +255,19 @@ done
 
 then run this script from host machine
 
-```
+```bash
  . lxd-network-script.sh
 ```
 
 Then run
 
-```
+```bash
 sudo systemctl reload snap.lxd.daemon
 ```
 
 Restart your lxc container:
 
-```
+```bash
 lxc stop jans-dynamic-ldap-2
 lxc start jans-dynamic-ldap-2
 enter the bash and then run

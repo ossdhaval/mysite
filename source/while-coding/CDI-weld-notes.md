@@ -48,7 +48,7 @@ inform us of the *ambiguous dependency*.
 
 Define:
 
-```
+```java
 @Qualifier
 @Target({TYPE, METHOD, PARAMETER, FIELD})
 @Retention(RUNTIME)
@@ -58,7 +58,7 @@ public @interface CreditCard {}
 
 Qualify bean:
 
-```
+```java
 @CreditCard
 public class CreditCardPaymentProcessor
   implements PaymentProcessor { ... }
@@ -67,7 +67,7 @@ public class CreditCardPaymentProcessor
 
 Use it during injection:
 
-```
+```java
 @Inject @CreditCard PaymentProcessor paymentProcessor
 
 ```
@@ -93,14 +93,14 @@ If you want to reference a bean in non-Java code that supports Unified EL expres
 in a JSP or JSF page, you must assign the bean an EL name.
 The EL name is specified using the `@Named` annotation
 
-```
+```java
 public @SessionScoped @Named("cart")
 class ShoppingCart implements Serializable { ... }
 ```
 
 Now we can easily use the bean in any JSF or JSP page:
 
-```
+```xml
 <h:dataTable value="#{cart.lineItems}" var="item">
   ...
 </h:dataTable>
@@ -115,7 +115,7 @@ implementation varies depending upon the deployment environment. For example, we
 to use a mock implementation in a testing environment. An alternative may be declared by
 annotating the bean class with the `@Alternative` annotation.
 
-```
+```java
 public @Alternative
 class MockPaymentProcessor extends PaymentProcessorImpl { ... }
 ```
@@ -141,7 +141,7 @@ control of the bean instantiation process.
 A producer method is declared by annotating a method of a bean class with the @Produces
 annotation.
 
-```
+```java
 import javax.enterprise.inject.Produces;
 @ApplicationScoped
 public class RandomNumberGenerator {
@@ -160,7 +160,7 @@ this case @Random, a scope—which in this case defaults to @Dependent, and an E
 case defaults to randomNumber according to the JavaBeans property name convention. Now we can
 get a random number anywhere:
 
-```
+```java
 @Inject @Random int randomNumber;
 ```
 Notice the name of the member above. It is not the name of the bean class, but it is EL name of the `@Produces` variable.
@@ -171,7 +171,7 @@ A producer field is a simpler alternative to a producer method. A producer field
 annotating a field of a bean class with the @Produces annotation—the same annotation used for
 producer methods.
 
-```
+```java
 import javax.enterprise.inject.Produces;
 public class Shop {
   @Produces PaymentProcessor paymentProcessor = ....;
@@ -183,7 +183,7 @@ public class Shop {
 Injection can occur via three different mechanisms.
 
 - Bean constructor parameter injection
-  ```
+```java
   public class Checkout {
    private final ShoppingCart cart;
    @Inject
@@ -195,7 +195,7 @@ Injection can occur via three different mechanisms.
   ```
 - Initializer method parameter injection
 
-  ```
+```java
   public class Checkout {
    private ShoppingCart cart;
    @Inject
@@ -207,7 +207,7 @@ Injection can occur via three different mechanisms.
  
 - direct field injection
 
-  ```
+```java
   public class Checkout {
    private @Inject ShoppingCart cart;
   }

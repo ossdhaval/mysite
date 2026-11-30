@@ -20,11 +20,11 @@ How to convert .crt and .key in .pem
 http://stackoverflow.com/questions/991758/how-to-get-an-openssl-pem-file-from-key-and-crt-files
 
 
+```bash
 openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+```
 
-----------------------------------------
 ## One-way and two-way ssl
---------------------------------------
 ref:https://www.youtube.com/watch?v=ohn89zOcf4M
 
 - one-way ssl is when only client authenticates server while server doesn't care about knowing identity of client. Like when you access google.com. Or any other bank site which is https enabled.

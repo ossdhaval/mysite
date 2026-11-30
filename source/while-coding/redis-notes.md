@@ -30,8 +30,12 @@
  then there is another redis high-available configuration which is separate from cluster. 
 
 ---------------------------------------------------------------------------------------------  
-redis-cli INFO Replication
 
+```bash
+redis-cli INFO Replication
+```
+
+```
 # Replication
 role:master
 connected_slaves:0
@@ -45,97 +49,101 @@ repl_backlog_size:1048576
 repl_backlog_first_byte_offset:0
 repl_backlog_histlen:0
 
-
-	
-
 ERR This instance has cluster support disabled
-
+```
 
 ----------- fix -------------------------------
 
- update the /etc/redis/redis.conf
+Update `/etc/redis/redis.conf`:
 
- cluster-enabled yes
- cluster-config-file nodes-6379.conf
- cluster-node-timeout 15000
+```conf
+cluster-enabled yes
+cluster-config-file nodes-6379.conf
+cluster-node-timeout 15000
+```
 
-and then restart redis server
+and then restart redis server:
 
+```bash
 systemctl stop redis-server.service
 systemctl start redis-server.service
+```
 
 -----------------------
 
+you see this in the server logs `/var/log/redis/redis-server.log`:
 
-you see this in the server logs/var/log/redis/redis-server.log :
-
+```log
 1684:C 31 Oct 2023 13:49:57.039 * Configuration loaded
 1684:M 31 Oct 2023 13:49:57.039 * monotonic clock: POSIX clock_gettime
 1684:M 31 Oct 2023 13:49:57.040 * Running mode=cluster, port=6379.
 1684:M 31 Oct 2023 13:49:57.040 * No cluster configuration found, I'm fd7c05b19dabbb030f0b0f1eb5c9817c20e1dcf2
 1684:M 31 Oct 2023 13:49:57.063 * Server initialized
-
+```
 
 ---------------------------------------
 
-
-
-
+```bash
 redis-cli --cluster create 10.229.38.197:6379 10.229.38.96:6379 10.229.38.183:6379 10.229.38.97:6379 10.229.38.122:6379 10.229.38.45:6379 --cluster-replicas 1
-
-
+```
 
 --------------
-getting error
+getting error:
 
-
+```
 Could not connect to Redis at 10.229.38.197:6379: Connection refused
+```
 
 ------------ fix
 
-in redis.conf update bind address
+in `redis.conf` update bind address:
 
+```conf
 bind 10.229.38.197 -::1
+```
 
 after this redis started listening on 10.229.38.197:6379 and the connection refused error went away.
 
-But started getting error as below
+But started getting error as below:
 
------------------
-
+```
 [ERR] Node 10.229.38.197:6379 DENIED Redis is running in protected mode because protected mode is enabled and no password is set for the default user. In this mode connections are only accepted from the loopback interface. If you want to connect from external computers to Redis you may adopt one of the following solutions: 1) Just disable protected mode sending the command 'CONFIG SET protected-mode no' from the loopback interface by connecting to Redis from the same host the server is running, however MAKE SURE Redis is not publicly accessible from internet if you do so. Use CONFIG REWRITE to make this change permanent. 2) Alternatively you can just disable the protected mode by editing the Redis configuration file, and setting the protected mode option to 'no', and then restarting the server. 3) If you started the server manually just for testing, restart it with the '--protected-mode no' option. 4) Set up an authentication password for the default user. NOTE: You only need to do one of the above things in order for the server to start accepting connections from the outside.
-
+```
 
 -------------fix -------------
-uncommented below line
+uncommented below line:
+```conf
 requirepass foobared
+```
 
-and kept below line as it is
+and kept below line as it is:
+```conf
 protected-mode
-
-
-
+```
 
 --------------------------
 
 getting 
 
+```
 [ERR] Node 10.229.38.197:6379 NOAUTH Authentication required.
+```
 
 -------
 
-and changed the cluster create command to (added -a)
+and changed the cluster create command to (added `-a`):
 
+```bash
 redis-cli -a 'foobared' --cluster create 10.229.38.197:6379 10.229.38.96:6379 10.229.38.183:6379 10.229.38.97:6379 10.229.38.122:6379 10.229.38.45:6379 --cluster-replicas 1
+```
 
 this resolved the above error.
 
 ---------------------
 
-
-
-
+```bash
 AUTH <password>
 
 AUTH default <password>
+```
 

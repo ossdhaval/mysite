@@ -50,7 +50,7 @@ burger:
 
 you can mix arrays and maps.
 
-```
+```yaml
 drinks:
   - milk:
       calories: 4
@@ -58,9 +58,5 @@ drinks:
   - water:
       calories: 0
       price: 0
-```
-  
-
-
 ```
 

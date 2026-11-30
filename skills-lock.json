@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "skills": {
+    "no-ai-slop": {
+      "source": "realrossmanngroup/no_ai_slop_writing_rules",
+      "commit": "35e32ae45878148a6bd898572a9d15c96711affe",
+      "sourceType": "github",
+      "skillPath": "skills/no-ai-slop/SKILL.md",
+      "computedHash": "7b310bfc03773882437ba07c195b62cf35894cd4e66b4f6befa75717624259fe",
+      "installMode": "copy"
+    },
+    "rossmann-voice": {
+      "source": "realrossmanngroup/no_ai_slop_writing_rules",
+      "commit": "35e32ae45878148a6bd898572a9d15c96711affe",
+      "sourceType": "github",
+      "skillPath": "skills/rossmann-voice/SKILL.md",
+      "computedHash": "407d0490f71eab9815ef89d498e6d30261006cc0e9abf79097b51d1f7c042a04",
+      "installMode": "copy"
+    }
+  }
+}

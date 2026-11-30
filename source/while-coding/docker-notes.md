@@ -1,89 +1,89 @@
 # Docker notes
 
 To view all available images :
-```
+```bash
 docker images
 ```
 
 Build image :
-```
+```bash
 docker build -t <image-name> <dir where Dockerfile is kept>
 docker build -t event-service .
 ```
 
 create a container using image :
-```
+```bash
 docker create <image-name>
-output is a container id
 ```
+Output is a container id.
 
 Start a container
-```
+```bash
 docker start container-id
 ```
 
 to create and start in one go ( more preferred then above two ):
-```
+```bash
 docker run <image>           
 docker container run -d --name event-service-cntnr -p 8080:8080 event-service
 ```
 
 to see currently running containers
-```
+```bash
 docker ps
 ```
 
 to see all the containers available
-```
+```bash
 docker ps -a
 ```
 
 To stop a container
-```
+```bash
 docker stop <container-name>
 ```
 
 To operate on multiple containers. this will stop all the containers
-```
+```bash
 docker stop $(docker ps -aq)
 ```
 
 To remove a container
-```
+```bash
 docker rm <container-name>
 ```
 
 To remove all containers
-```
+```bash
 docker rm $(docker ps -a -q)
 ```
 
 to remove an image
-```
+```bash
 docker rmi <imagename>
 ```
 
 to remove all images
 
-```
+```bash
 docker rmi -f $(docker images -aq)
 
 ```
 
 To remove everything unused in docker. This removes unused images, networks etc.
 
-```
+```bash
 docker system prune -a -f
 ```
 
 copies images to docker host
 
-```
+```bash
  docker pull <image> 
 ```
 
 get into shell of a running container :
-```
+```bash
 docker exec -ti <container-id> bash
 ```
 
@@ -93,7 +93,7 @@ ctrl P+Q
 ```
 
 Access logs of a container 
-```
+```bash
 docker logs <container-name>
 ```
 
@@ -102,7 +102,7 @@ docker logs <container-name>
 
 create a Dockerfile in the root folder where the target folder resides. Dockerfile content
 
-```
+```dockerfile
 FROM openjdk:11
 ARG JAR_FILE=target/gsg-event-service-1.0-SNAPSHOT.jar
 COPY ${JAR_FILE} app.jar
@@ -111,13 +111,13 @@ ENTRYPOINT ["java","-jar","/app.jar"]
 
 Now use below command to build image. Here the tag could be anything :
 
-```
+```bash
 docker build -t event-service .
 ```
 
 Now use below command to create container using the image :
 
-```
+```bash
 docker container run -d --name web1 -p 8080:8080 event-service
 ```
 
@@ -126,7 +126,7 @@ Now, hit localhost:8080 to access your app.
 
 #### How to install and run jenkins using dockers :
 
-```
+```bash
 docker pull jenkins/jenkins:lts
 
 docker container run -p 8080:8080 jenkins/jenkins:lts
@@ -158,14 +158,14 @@ ref :
 
 it is storage space on your hard disk which you ask docker container to use when you create a container. This is important when you are using docker to run software like jenkins, where you want to  persist state of software running in the container so that you don't have to recreate and reconfigure it when you restart the container.
 
-```
+```bash
 docker container run -d -p 8080:8080 -v jenkinsvol1:/var/jenkins_home --name jenkins-local jenkins/jenkins:lts
 ```
 
 In above case, a directory called 'jenkinsvol1' will be created under /var/lib/docker/volumes/
 and mounted to container's file system under '/var/jenkins_home'
 
-```
+```bash
 docker container run -d -p 8080:8080 -v /home/jenkinsvol1:/var/jenkins_home --name jenkins-local jenkins/jenkins:lts
 ```
 
@@ -174,25 +174,25 @@ commands for volume :
 
 create volume : 
 
-```
+```bash
 docker volume create <name>
 ```
 
 list volumes :
 
-```
+```bash
 docker volume ls
 ```
 
 details of a volume :
 
-```
+```bash
 docker volume inspect <name>
 ```
 
 remove a volume :
 
-```
+```bash
 docker volume rm <name>
 ```
 
@@ -202,7 +202,7 @@ https://docs.docker.com/storage/tmpfs/
 
 Pass environment variables at the start of the container with `-e`
 
-```
+```bash
 sudo docker container run -d  -e KEYCLOAK_USER='admin' -e KEYCLOAK_PASSWORD='admin' --name custom-kc-container -p 8080:8080 custom-kc
 ```
 
@@ -210,7 +210,7 @@ sudo docker container run -d  -e KEYCLOAK_USER='admin' -e KEYCLOAK_PASSWORD='adm
 
 you can use `inspect` command
 
-```
+```bash
 sudo docker image ls
 ```
 
@@ -221,11 +221,11 @@ janssenproject/monolith   <none>      548be1516b12   2 days ago     370MB
 mysql                     8.0.30      43fcfca0776d   2 weeks ago    449MB
 ```
 
-```
+```bash
 sudo docker image inspect 0a32df8668fd
 ```
 
-```
+```json
 [
     {
         "Id": "sha256:0a32df8668fd50e598e145d56f4e805417ad6062cdb18823dc2a97d72e304185",
@@ -285,7 +285,7 @@ https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
 
 ## copy files from docker container to host
 
-```
+```bash
 docker cp <containerId>:/file/path/within/container /host/path/target
 ```
 
@@ -303,7 +303,7 @@ docker compose subcommand list: https://docs.docker.com/reference/cli/docker/com
 
 ## Docker compose build and redeploy code
 
-```
+```bash
 sudo docker-compose ps
 sudo docker-compose build
 sudo docker-compose rm
@@ -312,19 +312,19 @@ sudo docker-compose up
 
 Get list of docker compose projects running currently:
 
-```
+```bash
 docker compose ls
 ```
 
 Get list of containers running as part of a docker project
 
-```
+```bash
 docker compose -f jans-mysql-compose.yml ps
 ```
 
 Docker compose down doesn't completely remove everything. It will not remove the volumes or images for example. To remove everything use
 
-```
+```bash
 docker compose down --rmi all --volumes
 ```
 
@@ -333,7 +333,7 @@ docker compose down --rmi all --volumes
 
 By default Compose sets up a single network for your app. Each container for a service joins the default network and is both reachable by other containers on that network, and discoverable by the service's name. Your app's network is given a name based on the "project name", which is based on the name of the directory it lives in. 
 
-```
+```yaml
 services:
   web:
     build: .
@@ -345,7 +345,7 @@ services:
       - "8001:5432"
 ```
 
-When you run docker compose up, the following happens:
+When you run `docker compose up`, the following happens:
 
 - A network called myapp_default is created.
 - A container is created using web's configuration. It joins the network myapp_default under the name web.
@@ -365,7 +365,7 @@ If any containers have connections open to the old container, they are closed. I
 
 ## Command to build, and redeploy a spring boot app using docker compose
 
-```
+```bash
  mvn clean install package -DskipTests && docker compose build && docker compose up
 
 ```

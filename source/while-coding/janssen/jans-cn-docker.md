@@ -1,11 +1,11 @@
 # Steps for installing jans using vmware and rancher
 - after installing VM using VMWare (4 core, 4.2gb mem, 80gb hdd, ubuntu 20.0.4)
 - note down ip of your vm (`ip a` -> ip against `inet`. e.g: 192.168.223.128)
-- sudo apt install curl
-- curl -fsSL https://get.docker.com -o get-docker.sh
-- sudo sh get-docker.sh
-- sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest
-- sudo docker logs 61fe18146714eac8a0200ca0a1057a96da4ed70702d4299caf9dc206f5a15768  2>&1 | grep "Bootstrap Password:"
+- `sudo apt install curl`
+- `curl -fsSL https://get.docker.com -o get-docker.sh`
+- `sudo sh get-docker.sh`
+- `sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:latest`
+- `sudo docker logs 61fe18146714eac8a0200ca0a1057a96da4ed70702d4299caf9dc206f5a15768  2>&1 | grep "Bootstrap Password:"`
 - access `https://192.168.223.128`
 - for the first time, you just need to enter password. Use the bootstrap password that you got from step above
 - It'll ask for resetting password. Reset it (open$5rancher)

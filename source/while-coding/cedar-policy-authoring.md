@@ -40,7 +40,7 @@ How engine evaluates the final effect: Cedar policies are evaluated by a Cedar e
 
 Within the policy scope you can define sets for actions, but not principals or resources. You can not, for example, define a scope for a set of principals.
 
-```
+```cedar
 permit(
   principal == User::"alice", 
   action in [Action::"view", Action::"edit", Action::"delete"], 
@@ -52,7 +52,7 @@ permit(
 
 if you leave principal or action or resource undefined, then it applies to all the entities. For example, the policy below will apply to all the principals.
 
-```
+```cedar
 permit(
   principal, 
   action in [Action::"view", Action::"edit", Action::"delete"], 
@@ -64,7 +64,7 @@ permit(
 
 The other way to broaden the scope of a policy is to define it for a group of entities, rather than an individual entity. Principal groups provide us with a way to manage permissions using roles.
 
-```
+```cedar
 permit(
   principal in Role::"vacationPhotoJudges",
   action == Action::"view",
@@ -75,7 +75,7 @@ permit(
 
 Cedar engine will match the above policy with a request for principal as `bob`, action as `view` and resource as `vacationPhoto94.jpg`. But how does cedar engine know if the `bob` as principal is part of the role `vacationPhotoJudges`? That is done through passing the `entities` to cedar engine at the time of evaluation call, like below:
 
-```
+```rust
 let decision = authorizer.is_authorized(&request, &policy_set, &entities);
 ```
 
@@ -83,7 +83,7 @@ What is entities json and what does it look like?
 
 Entities JSON is data about the entities mentioned in the request. In this case, it is data about bob and his roles. See below:
 
-```
+```json
 [
     {
         "uid": {
@@ -135,7 +135,7 @@ In short, to broaden the scope:
 
 The policy below permits any principal to view any resource, but only on the condition that the accessLevel for the resource is designated as public. It permits any principal to view any photo, but only on the condition that the resource is tagged as public and the location of the principal is equal to "USA".
 
-```
+```cedar
 permit(
   principal,
   action == Action::"view",
@@ -146,7 +146,7 @@ when {resource.accessLevel == "public" && principal.location == "USA"};
 
 With entity json as:
 
-```
+```json
 {
         "uid": {
             "type": "Photo",
@@ -186,7 +186,7 @@ The example above uses an attribute of type String. Cedar can also support the f
 
 **Define conditions that compare the values of different attributes**:
 
-```
+```cedar
 permit(
   principal, 
   action in [Action::"view", Action::"edit", Action::"delete"], 
@@ -207,7 +207,7 @@ In prior examples our conditions have all been evaluated against static values. 
 
 The policy below permits a User called Alice to update and delete a photo called VacationPhoto94.jpg, but only on the condition that she has authenticated using multi-factor authentication and is accessing the application from a specific IP address.
 
-```
+```cedar
 permit(
     principal in User::"alice", 
     action in [Action::"update", Action::"delete"],
@@ -240,7 +240,7 @@ A schema is defined by using JSON. Schemas have three main properties:
 
 Example:
 
-```
+```json
 {
     "PhotoApp": {
         "commonTypes": {
@@ -359,7 +359,7 @@ When you write a complete policy that specifies both the principal and the resou
 
 However, sometimes you’ll want to use one set of authorization rules and apply them to many different principals and resources.
 
-```
+```cedar
 permit (
     principal == User::"x", // "Alice"
     action in [Action::"readFile", Action::"writeFile"],
@@ -367,7 +367,7 @@ permit (
 );
 ```
 
-```
+```cedar
 permit (
     principal == User::"y", // "Bob"
     action in [Action::"readFile", Action::"writeFile"],
@@ -379,7 +379,7 @@ Instead of creating two or more policies like above, you can create a template l
 
 Template:
 
-```
+```cedar
 permit(
     principal == ?principal, 
     action in [Action::"readFile", Action::"writeFile"] 

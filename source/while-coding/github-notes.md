@@ -20,10 +20,6 @@ When working with github, you'll need to setup authentication for GitHub in your
 #### signing using SSH key (preferred)
 - I am preferring this method as here you can use the same ssh key to authenticate with github as well as to sign the commits. So, you have to manage only one key. And since there is only one key, it is easy to move it to a different machine if you are setting up a new hardware. To move ssh key, you just have to copy the public and private key files from ~/.ssh/ directory to new machine, same directory.
 - In this method you can add the same SSH key as signing and authn key in the github settings -> ssh and gpg key section.
-- Two setting that you have to change in the local git configuration is as below:
-  ```
-  
-  ```
 #### signing using GPG key
 - Check if you have a GPG key (private-public key pair) already generated for this email id on your machine
   - `gpg --list-secret-keys --keyid-format LONG`
@@ -46,7 +42,7 @@ When working with github, you'll need to setup authentication for GitHub in your
 - If you want to move gpg key from some other machine to a new hardware setup, then do following
   - find the id of the key. List the existing keys on current machine as below and `id` is the part after `rsa4096` in `sec   rsa4096/[**YOUR KEY ID**] 2024-03-30 [SC]` 
   - export keys from currect machine
-    ```
+```bash
     # export public key
     gpg --export -a [your key id] > gpg-pub.asc
 
@@ -54,7 +50,7 @@ When working with github, you'll need to setup authentication for GitHub in your
     gpg --export-secret-keys -a [your key] > gpg-sc.asc
     ```
   - Move these key files to new machine and import keys using
-    ```
+```bash
     gpg --import gpg-pub.asc
     gpg --import gpg-sc.asc
     ```
@@ -114,7 +110,7 @@ If you want certain files to be set as default for all the repos under your org,
 - To create a new template called `development-item`, create a new file as `.github/ISSUE_TEMPLATE/development-item.md`. This will create two new folders and one file. 
 - Put below header in the file and then start writting your contents for template.
 
-```
+```markdown
 ---
 name: Contribution item
 about: Developers should use this when contributing a feature or bug fix
@@ -171,7 +167,7 @@ reference [here](https://docs.github.com/en/communities/using-templates-to-encou
 
 you can get programatic access to github data using rest api. For example, to get all repositories in JanssenProject org:
 
-```
+```bash
 curl  https://api.github.com/orgs/JanssenProject/repos
 ```
 
@@ -194,7 +190,7 @@ all APIs are listed https://docs.github.com/en/rest/reference
 
 you can access public data without authenticating. For example:
 
-```
+```bash
 curl https://api.github.com/users/ossdhaval
 ```
 
@@ -207,7 +203,7 @@ Your regular ssh key will not work. You have to get an OAuth key or [generate a 
 
 Then you can fire command using curl
 
-```
+```bash
 curl -u ossdhaval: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 -H "Accept: application/vnd.github.zzzax-preview+json" https://api.github.com/repos/ossdhaval/gitcheck/branches/main/protection/required_signatures
 ```
 
@@ -237,10 +233,10 @@ https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-
 
 ### useful shortcuts
 
-- `e`	Open source code file in the Edit file tab
-- `ctrl+s` write commit message
-- `.` to open Quick IDE at github.dev
-- `ctrl+k` to open command palette
+- `e`: Open source code file in the Edit file tab
+- `ctrl+s`: write commit message
+- `.`: to open Quick IDE at github.dev
+- `ctrl+k`: to open command palette
 
 [full list](https://docs.github.com/en/get-started/using-github/keyboard-shortcuts#about-keyboard-shortcuts)
 
@@ -301,13 +297,13 @@ I couldn't find any guidelines online so I took a screenshot and saved it as png
   - `xyzuser` has pushed code into `main` branch of his fork.
   - `xyzuser` has created PR on `main` branch of your `forkthis`
   - once you have received a PR from a fork, you create another branch from `main` of `forkthis`
-    ```
+```bash
     git switch main
     git branch review-external-pr
     git switch review-external-pr
     ```
   - then you pull the changes from feature branch of the PR (i.e xyzuser/forkedrepo and my-fix branch)
-    ```
+```bash
     git pull git@github.com:xyzuser/forkedrepo.git my-fix
     ```
   - Now your branch has all the changes from `xyzuser` and you can create another PR which will be an internal PR based on a branch instead of a fork
@@ -458,11 +454,11 @@ Use these queries at: https://docs.github.com/en/graphql/overview/explorer
 ## configuring ssh key for GitHub
 
 - create a key
-  ```
+```bash
   ssh-keygen -f ssh-key-github-ed25519-ossdhaval -t ed25519 -C "343411+ossdhaval@users.noreply.github.com"
   ```
 - Open the public key file
-  ```
+```bash
   cat ~/.ssh/ssh-key-github-ed25519-ossdhaval.pub
   ```
   copy the content of this
@@ -470,16 +466,16 @@ Use these queries at: https://docs.github.com/en/graphql/overview/explorer
   - go to your github account on web > settings > ssh and gpg keys > add ssh key
   - paste the public key content copied above
 - On your machine, start the ssh-agent
-  ```
+```bash
   eval `ssh-agent`
   ```
   This will show a PID.
 - add your private key to ssh agent
-  ```
+```bash
   ssh-add ~/.ssh/ssh-key-github-ed25519-ossdhaval
   ```
 - Then test authentication with github
-  ```
+```bash
   ssh -T git@github.com
   ```
   This should show a message like below if the authn is successful.
@@ -524,7 +520,7 @@ Now what you want is when you fire `git push` for a local repository, the git wi
 
 2. Now go to the repo from where you want to push the code. and update the remote URL like this:
 
-   ```
+```bash
     git remote set-url origin git@github-ossdhaval:JanssenProject/jans.git
    ```
 
@@ -537,17 +533,17 @@ Sometimes GH PRs can't be merged due to merge conflicts between your branch and 
 Follow the steps below:
 
 - First update your base branch, like `main`
-   ```
+```bash
    git pull origin main
    ```
 - checkout the PR branch or PR
-  ```
+```bash
   # Using github cli
   gh checkout pr <pr-number>
   ```
   Above will switch your workspace to PR branch
 - Now checkout the files in conflict from the base branch.
-  ```
+```bash
   git checkout main -- docs/janssen-server/developer/scripts/interception-scripts-debug.md docs/janssen-server/developer/scripts/link.md docs/janssen-server/developer/scripts/persistence.md
   ```
   if there are merge conflicts, resolve those and make a new commit to the PR branch. Note that sometimes Git will be able to auto-merge the changes even though GitHub reported that the conflicts can't be merged automatically. This is due to GH is not trying to merge like local git. 
