@@ -238,7 +238,7 @@ Cedar uses schema to
 - Validate policies
 - Deserialize entity data coming in the authz request
 
-A schema is a formal declaration of the names and structure of your entity types(i.e. Principals and Resources). You declare the name of each type of principal, resource, and action that your application supports. The definition of those entities can also include a list of the attributes that define an entity of that type, with each attribute specifying a name and a data type. Schema is not a must but it can help you make policy evaluations less error prone. 
+A schema is a formal declaration of the names and structure of your entity types(i.e. Principals and Resources) and actions. You declare the name of each type of principal, resource, and action that your application supports. The definition of those entities can also include a list of the attributes that define an entity of that type, with each attribute specifying a name and a data type. Schema is not a must but it can help you make policy evaluations less error prone. 
 
 A schema is defined by using JSON. Schemas have three main properties:
 
