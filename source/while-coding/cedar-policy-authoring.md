@@ -170,6 +170,16 @@ With entity json as:
 
 ```
 
+And request JSON as
+
+```
+{
+  "principal": "User::\"alice\"",
+  "action": "Action::\"view\"",
+  "resource": "Photo::\"VacationPhoto94.jpg\""
+}
+```
+
 Operators available for condition:
 
 - &&
