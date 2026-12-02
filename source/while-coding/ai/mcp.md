@@ -135,3 +135,77 @@ Leveraging FastMCP’s Middleware, the Permit.io middleware intercepts all MCP r
 
 HTTP adds network latency (typically 10-50ms) compared to STDIO but enables distributed architectures.​
 
+## App architecture
+
+```mermaid
+
+
+flowchart TD
+    %% Clients
+    subgraph Clients["1. Client & Host Layer"]
+        IDE["IDEs (VS Code / Cursor)"]
+        Chat["Enterprise Chat UI"]
+        Agent["Autonomous Agents"]
+    end
+
+    %% Control Plane
+    subgraph ControlPlane["2. AI Control Plane"]
+        Gateway["<b>MCP Gateway</b><br/>• AuthN / AuthZ (OAuth 2.1 / OIDC)<br/>• Scoped Tool Discovery<br/>• DLP Guardrails & Audit Logs"]
+    end
+
+    %% Tier 1 Load Balancing
+    subgraph Tier1["3. Tier 1 Routing (MCP Protocol)"]
+        LB1["<b>Internal LB / K8s Service / Mesh</b><br/>(Streamable HTTP / Round-Robin)"]
+    end
+
+    %% MCP Server Fleet
+    subgraph MCPFleet["4. MCP Server Fleet (Stateless Pods)"]
+        MCP1["MCP Server A<br/>(Pod 1)"]
+        MCP2["MCP Server A<br/>(Pod 2)"]
+        MCP3["MCP Server A<br/>(Pod 3)"]
+    end
+
+    %% Tier 2 Load Balancing
+    subgraph Tier2["5. Tier 2 Routing (REST / gRPC)"]
+        LB2["<b>Internal API Gateway / Service Mesh</b><br/>(mTLS, Circuit Breakers, Rate Limits)"]
+    end
+
+    %% Core Microservices
+    subgraph CoreServices["6. Core Microservices (Backend)"]
+        Core1["Core Service<br/>(Pod 1)"]
+        Core2["Core Service<br/>(Pod 2)"]
+        Core3["Core Service<br/>(Pod 3)"]
+        DB[("Enterprise DB /<br/>Redis State")]
+    end
+
+    %% Flow Connections
+    IDE & Chat & Agent -->|"Streamable HTTP + JWT"| Gateway
+    Gateway -->|"Scoped Token + JSON-RPC"| LB1
+    
+    LB1 --> MCP1
+    LB1 --> MCP2
+    LB1 --> MCP3
+
+    MCP1 & MCP2 & MCP3 -->|"REST / gRPC + Propagated Identity"| LB2
+
+    LB2 --> Core1
+    LB2 --> Core2
+    LB2 --> Core3
+
+    Core1 & Core2 & Core3 --> DB
+
+    %% Styling
+    classDef gateway fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#fff
+    classDef lb fill:#374151,stroke:#9ca3af,stroke-width:2px,stroke-dasharray: 5 5,color:#fff
+    classDef pod fill:#065f46,stroke:#10b981,stroke-width:1.5px,color:#fff
+    classDef core fill:#4c1d95,stroke:#8b5cf6,stroke-width:1.5px,color:#fff
+
+    class Gateway gateway
+    class LB1,LB2 lb
+    class MCP1,MCP2,MCP3 pod
+    class Core1,Core2,Core3 core
+```
+
+
+
+
