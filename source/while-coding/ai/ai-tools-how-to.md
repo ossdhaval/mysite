@@ -5,7 +5,8 @@
 ### windows
 
 - ctrl+r and go paste `%USERPROFILE%\`
-- create a new text file called `AGENTS.md`
+- 
+- create a new text file under `.agents` with name `AGENTS.instructions.md `. This file name is imp because GH copilot recognizes it.
 - in that file paste your rules, like
   ```
   # Global Developer Instructions
@@ -20,7 +21,7 @@
   ```
   # instructions
 
-  refer @C:/Users/dhava/.agents/AGENTS.md
+  refer @C:/Users/dhava/.agents/AGENTS.instructions.md
   ```
 - To setup for GH copilot
   - Open VS code, press ctrl+shift+p, open settings.json and paste the JSON below in it
@@ -29,3 +30,4 @@
       "C:\\Users\\dhava\\.agents": true
     }
     ```
+- Now when you update this file, the Claude and GH copilot will follow it in newer sessions.
