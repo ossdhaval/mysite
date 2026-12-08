@@ -4,6 +4,13 @@ Ordered as recent first.
 
 ## Learning playbook
 
+## Backlog
+
+- look at ANS(AAIF) and its architecture, understand how it works. Some of the concepts used there are
+  - DPOP
+  - SCITT at IETF
+  - MTLS
+
 ## Identity governance (AI included)
 
 https://www.coursera.org/specializations/saviynt-identity-security-for-ai-age-isaa-specialization
