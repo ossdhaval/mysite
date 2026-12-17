@@ -57,6 +57,7 @@ So here is the sequence.
     Signature Algorithm: sha256WithRSAEncryption
          a4:5c:cd:3e:...:b6
   ```
+  
   - Sender stores this certificate along with the corresponding private key of it's web server.
   - When any browser requests a web page over HTTPS, a TLS handshake occures before serving the page.
   - In TLS handshake,
