@@ -73,19 +73,21 @@ So here is the sequence.
 ======= more info ==========================================
 
 🔄 The Two Main Steps
-🖊️ 1. Signing (Done by Sender)
-Input: Message + Private Key
+
+1. Signing (Done by Sender)
+
+Input: Hash of the original message + Private Key
 Output: Digital Signature
 
 Steps:
 
 Take the message (e.g. a certificate or document).
 
-Generate a hash of the message (e.g. using SHA-256).
-👉 This is a fixed-length fingerprint of the content.
+- Generate a hash of the message (e.g. using SHA-256).
+  - 👉 This is a fixed-length fingerprint of the content.
 
-Encrypt the hash using the sender's private key.
-👉 This encrypted hash is the digital signature.
+- Encrypt the hash using the sender's private key.
+  - 👉 This encrypted hash is the digital signature.
 
 Send both: message + digital signature.
 
