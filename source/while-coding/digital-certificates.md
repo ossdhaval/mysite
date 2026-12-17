@@ -3,6 +3,7 @@ Digital certificates are used by browsers (or any client server communication) t
 So let's understand the basics first. 
 
 🔐 What Is Digital Signing?
+
 - Sender: Signature is basically hash of the message that is encrypted using private key of the signing party. Sender sends (message+signature) to receiver.
 - Receiver: Signature verification is basically the process of decrypting the hash using public key of the sender(this means message is coming from the authentic source). 
 - Receiver: Message verification is process of matching this hash with the locally derived hash of the message content. If the has match then the message has not been 
